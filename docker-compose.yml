@@ -1,11 +1,20 @@
 services:
   postgres:
     image: postgres:17-alpine
+    restart: unless-stopped
     ports:
-      - 9667:5432
+      - "9667:5432"
     volumes:
-      - ./apps/postgres:/var/lib/postgresql/data
+      - postgres-data:/var/lib/postgresql/data
     environment:
-      - POSTGRES_PASSWORD=65465
-      - POSTGRES_USER=mc
-      - POSTGRES_DB=stationofdoom
+      POSTGRES_PASSWORD: "65465"
+      POSTGRES_USER: mc
+      POSTGRES_DB: stationofdoom
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mc -d stationofdoom"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres-data:

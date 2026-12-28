@@ -42,9 +42,9 @@ public class InitWaitingListLocationOnJoin implements Listener {
         if(player.isOp() && config.checkWaitingListLocation() == null) {
             player.sendMessage(Component.text(tf.getTranslation(player, "waitingListPositionNotSetUp")).color(NamedTextColor.RED)
                     .append(Component.text(""))
-                    .append(Component.text(tf.getTranslation(player, "yes")).decorate(TextDecoration.UNDERLINED).color(NamedTextColor.GREEN).clickEvent(ClickEvent.clickEvent(ClickEvent.Action.RUN_COMMAND, "/game setWaitingListPosition")))
+                    .append(Component.text(tf.getTranslation(player, "yes")).decorate(TextDecoration.UNDERLINED).color(NamedTextColor.GREEN).clickEvent(ClickEvent.runCommand("/game setWaitingListPosition")))
                     .append(Component.text(" / ").color(NamedTextColor.GOLD))
-                    .append(Component.text(tf.getTranslation(player, "no")).decorate(TextDecoration.UNDERLINED).color(NamedTextColor.RED).clickEvent(ClickEvent.clickEvent(ClickEvent.Action.RUN_COMMAND, "/game decidedNotToSetPosition"))));
+                    .append(Component.text(tf.getTranslation(player, "no")).decorate(TextDecoration.UNDERLINED).color(NamedTextColor.RED).clickEvent(ClickEvent.runCommand("/game decidedNotToSetPosition"))));
         }
     }
 }

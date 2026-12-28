@@ -53,9 +53,9 @@ public class Introduction {
         player.sendMessage(Component.text(tf.getTranslation(player, "introMessage")));
 
         player.sendMessage(Component.text("")
-                .append(Component.text(tf.getTranslation(player, "yes")).decorate(TextDecoration.UNDERLINED).clickEvent(net.kyori.adventure.text.event.ClickEvent.clickEvent(net.kyori.adventure.text.event.ClickEvent.Action.RUN_COMMAND, "/game introPlayerDecidesToUseFeatures")).color(NamedTextColor.GREEN))
+                .append(Component.text(tf.getTranslation(player, "yes")).decorate(TextDecoration.UNDERLINED).clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/game introPlayerDecidesToUseFeatures")).color(NamedTextColor.GREEN))
                 .append(Component.text(" / ").color(NamedTextColor.GOLD))
-                .append(Component.text(tf.getTranslation(player, "no")).decorate(TextDecoration.UNDERLINED).clickEvent(net.kyori.adventure.text.event.ClickEvent.clickEvent(net.kyori.adventure.text.event.ClickEvent.Action.RUN_COMMAND, "/game introPlayerDecidesToNotUseFeatures")).color(NamedTextColor.RED)));
+                .append(Component.text(tf.getTranslation(player, "no")).decorate(TextDecoration.UNDERLINED).clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/game introPlayerDecidesToNotUseFeatures")).color(NamedTextColor.RED)));
     }
 
     /**
