@@ -1,16 +1,17 @@
 import net.minecrell.pluginyml.bukkit.BukkitPluginDescription
+import net.minecrell.pluginyml.paper.PaperPluginDescription
 
 plugins {
     id("java")
-    id("xyz.jpenilla.run-paper") version "3.0.2"
-    id("net.minecrell.plugin-yml.bukkit") version "0.6.0"
-    id("io.papermc.paperweight.userdev") version "2.0.0-beta.21"
+    id("xyz.jpenilla.run-paper") version "3.2.0"
+    id("de.eldoria.plugin-yml.paper") version "0.9.0"
+    id("io.papermc.paperweight.userdev") version "2.0.0-beta.24"
     id("maven-publish")
     id("com.modrinth.minotaur") version "2.+"
 }
 
-val minecraftVersion = "1.21.11"
-val pluginVersion: String = "1.15.1" + if (System.getenv("runnumber") != null) "." + System.getenv("runnumber") else ""
+val minecraftVersion = "26.3"
+val pluginVersion: String = "1.16.0" + if (System.getenv("runnumber") != null) "." + System.getenv("runnumber") else ""
 
 group = "com.github.atompilz-devteam"
 version = pluginVersion
@@ -21,18 +22,18 @@ repositories {
 }
 
 dependencies {
-    library("com.google.code.gson:gson:2.14.0")
-    library("club.minnced:discord-webhooks:0.8.4")
-    paperweight.paperDevBundle("$minecraftVersion-R0.1-SNAPSHOT")
-    library("org.postgresql:postgresql:42.7.11")
-    library("de.chojo.sadu:sadu-postgresql:2.3.9")
-    library("de.chojo.sadu:sadu-datasource:2.3.9")
-    library("de.chojo.sadu:sadu-queries:2.3.9")
-    library("com.zaxxer:HikariCP:6.3.3")
+    paperLibrary("com.google.code.gson:gson:2.15.0")
+    paperLibrary("club.minnced:discord-webhooks:0.8.4")
+    paperweight.paperDevBundle("$minecraftVersion.build.278-stable")
+    paperLibrary("org.postgresql:postgresql:42.7.15")
+    paperLibrary("de.chojo.sadu:sadu-postgresql:2.4.2")
+    paperLibrary("de.chojo.sadu:sadu-datasource:2.4.2")
+    paperLibrary("de.chojo.sadu:sadu-queries:2.4.2")
+    paperLibrary("com.zaxxer:HikariCP:7.1.0")
 }
 
 java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(21))
+    toolchain.languageVersion.set(JavaLanguageVersion.of(25))
 }
 
 tasks {
@@ -80,12 +81,13 @@ publishing {
 }
 
 
-bukkit {
+paper {
     name = "StationOfDoom"
     version = pluginVersion
     description = ""
 
     main = "de.j.stationofdoom.main.Main"
+    loader = "de.j.stationofdoom.main.RuntimeLibraries"
 
     generateLibrariesJson = true
 

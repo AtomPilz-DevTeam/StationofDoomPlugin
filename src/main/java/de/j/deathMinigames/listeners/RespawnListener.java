@@ -67,9 +67,9 @@ public class RespawnListener implements Listener {
      */
     public void handleTimerWhilePlayerDecides(Player player) {
         player.sendMessage(Component.text(tf.getTranslation(player, "decision")).color(NamedTextColor.GOLD)
-                .append(Component.text(tf.getTranslation(player, "playMinigame")).decorate(TextDecoration.UNDERLINED).color(NamedTextColor.GREEN).clickEvent(ClickEvent.clickEvent(ClickEvent.Action.RUN_COMMAND, "/game start")))
+                .append(Component.text(tf.getTranslation(player, "playMinigame")).decorate(TextDecoration.UNDERLINED).color(NamedTextColor.GREEN).clickEvent(ClickEvent.runCommand("/game start")))
                 .append(Component.text(" / ").color(NamedTextColor.GOLD))
-                .append(Component.text(tf.getTranslation(player, "ignoreMinigame")).decorate(TextDecoration.UNDERLINED).color(NamedTextColor.RED).clickEvent(ClickEvent.clickEvent(ClickEvent.Action.RUN_COMMAND, "/game ignore"))));
+                .append(Component.text(tf.getTranslation(player, "ignoreMinigame")).decorate(TextDecoration.UNDERLINED).color(NamedTextColor.RED).clickEvent(ClickEvent.runCommand("/game ignore"))));
         timerWhilePlayerDecides(player);
     }
 
